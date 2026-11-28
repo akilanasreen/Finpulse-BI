@@ -1,0 +1,42 @@
+// ============================================================================
+// FinPulse BI — Power BI DAX Measures
+// ============================================================================
+
+Total Payment Volume (TPV) =
+SUM('Fact_Transactions'[tpv_usd])
+
+Gross Revenue =
+SUM('Fact_Transactions'[gross_revenue_usd])
+
+Risk & Fraud Losses =
+SUM('Fact_Transactions'[risk_losses_usd])
+
+Net Revenue =
+[Gross Revenue] - [Risk & Fraud Losses]
+
+Net Take Rate (bps) =
+DIVIDE([Net Revenue], [Total Payment Volume (TPV)], 0) * 10000
+
+Authorization Approval Rate =
+DIVIDE(
+    SUM('Fact_Transactions'[approved_count]),
+    SUM('Fact_Transactions'[txn_count]),
+    0
+)
+
+Fraud Rate (bps) =
+DIVIDE(
+    SUM('Fact_Transactions'[fraud_loss_usd]),
+    [Total Payment Volume (TPV)],
+    0
+) * 10000
+
+TPV QoQ Growth % =
+VAR CurrentTPV = [Total Payment Volume (TPV)]
+VAR PrevTPV =
+    CALCULATE(
+        [Total Payment Volume (TPV)],
+        DATEADD('Dim_Date'[Date], -1, QUARTER)
+    )
+RETURN
+DIVIDE(CurrentTPV - PrevTPV, PrevTPV, 0)

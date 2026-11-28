@@ -1,0 +1,24 @@
+// ============================================================================
+// FinPulse BI — Tableau Calculated Fields & LOD Expressions
+// ============================================================================
+
+// 1. Net Revenue
+SUM([Gross Revenue Usd]) - SUM([Risk Losses Usd])
+
+// 2. Net Take Rate (bps)
+(SUM([Net Revenue Usd]) / SUM([Tpv Usd])) * 10000
+
+// 3. Approval Rate (%)
+SUM([Approved Count]) / SUM([Txn Count])
+
+// 4. Fraud Rate (bps)
+(SUM([Fraud Loss Usd]) / SUM([Tpv Usd])) * 10000
+
+// 5. Regional Share of TPV (Level of Detail - FIXED)
+SUM([Tpv Usd]) / SUM({ FIXED [Fiscal Period], [Region] : SUM([Tpv Usd]) })
+
+// 6. Merchant Risk Tier Classification
+IF [Fraud Rate (bps)] <= 5 THEN "Low Risk (<5 bps)"
+ELSEIF [Fraud Rate (bps)] <= 12 THEN "Moderate Risk (5-12 bps)"
+ELSE "Elevated Risk (>12 bps)"
+END
