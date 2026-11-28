@@ -1,6 +1,6 @@
 # FinPulse BI — End-to-End FinTech Analytics Project
 
-FinPulse BI is a full-stack FinTech executive analytics project covering data modeling, transformation, BI metric definitions, and interactive visualization. It pairs a SQL star schema (dim_merchants, fact_fintech_transactions, and executive KPI views) and a pandas/numpy ETL pipeline with Power BI DAX measures, Tableau calculated/LOD fields, pre-generated sample payment telemetry, and a dual-theme HTML dashboard demo featuring live slicers and an embedded code viewer.   
+FinPulse BI is a full-stack FinTech executive analytics project covering data modeling, transformation, BI metric definitions, and interactive visualization. It pairs a SQL star schema (dim_merchants, fact_fintech_transactions, and executive KPI views) and a pandas/numpy ETL pipeline with Power BI DAX measures, Tableau calculated/LOD fields, sample payment telemetry, and a dual-theme HTML dashboard demo featuring live slicers and an embedded code viewer.   
 ## Project Structure
 
 ```text
